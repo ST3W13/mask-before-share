@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cover sensitive parts of a photo and export a new image. Your picture stays in the browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Mask Before Share</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="brand" aria-hidden="true">▰</span> Mask Before Share</div></header>
+<main class="wrap">
+<section class="hero"><h1>Mask Before Share</h1><p>Cover a face, name or address with a solid block, then save a new image. The original never leaves your browser.</p></section>
+<div class="layout">
+<section class="card controls" aria-labelledby="input-heading"><h2 id="input-heading">1. Choose an image</h2>
+<label for="source">Open a JPEG or PNG</label>
+<p id="input-help" class="hint">Up to 20 MiB and 16 million pixels. The original is never modified.</p>
+<input id="source" aria-describedby="input-help" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+<div class="actions"><button id="sample" class="alt">Try a sample</button><button id="clear" class="alt" disabled>Close image</button></div>
+<h2>2. Cover sensitive areas</h2>
+<p class="hint" id="coordinate-help">Drag on the image or enter a rectangle in pixels, measured from the top left. Leave extra space around sensitive details.</p>
+<form id="coordinates" aria-describedby="coordinate-help">
+<fieldset id="region-fields" disabled>
+<legend class="sr-only">Rectangle pixel coordinates</legend>
+<label>Left<input name="x" type="number" min="0" step="1" value="0" required></label>
+<label>Top<input name="y" type="number" min="0" step="1" value="0" required></label>
+<label>Width<input name="w" type="number" min="1" step="1" value="100" required></label>
+<label>Height<input name="h" type="number" min="1" step="1" value="50" required></label>
+</fieldset>
+<div class="actions"><button id="add" type="submit" class="alt" disabled>Add block</button><button type="button" class="alt" id="undo" disabled>Undo last block</button></div>
+</form>
+<p class="callout hint">Check the exported image before sharing. Blocks only cover the areas you choose; the tool does not detect sensitive content automatically.</p>
+</section>
+<section class="card" aria-labelledby="preview-heading"><h2 id="preview-heading">3. Review and export</h2>
+<p id="status" role="status" class="status">Open an image or try the sample.</p>
+<div id="placeholder" class="placeholder" aria-hidden="true"><span>▧</span>No image loaded</div>
+<canvas id="preview" aria-label="Image preview with solid redactions" hidden></canvas>
+<div class="actions"><button id="export" disabled>Export redacted PNG</button></div>
+<p class="hint">The new PNG contains flattened pixels and does not copy source metadata, such as EXIF or GPS. Animated PNGs are not supported.</p>
+</section>
+</div>
+<footer>Open source · No accounts or analytics · No image storage</footer>
+</main>
+</body>
+</html>
